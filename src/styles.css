@@ -160,6 +160,13 @@
   transform: scale(1.03);
 }
 
+/* Mobile : pas de hover → couleur visible directement */
+@media (hover: none) {
+  .bw-hover-ember {
+    filter: none;
+  }
+}
+
 @utility magnetic-btn {
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
