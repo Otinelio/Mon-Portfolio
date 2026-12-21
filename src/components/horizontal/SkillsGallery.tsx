@@ -94,11 +94,11 @@ function SkillCapsule({ label, category, index, isPinned = true }: { label: stri
         <span className="text-xs uppercase tracking-[0.2em]" style={{ color: "var(--ember)", fontFamily: "var(--font-mono)" }}>
           {String(index + 1).padStart(2, "0")}
         </span>
-        {/* Icône en haut à droite — 24×24, couleur ink à 25%, lime au hover */}
+        {/* Icône en haut à droite — vraies couleurs de marque */}
         {icon && (
           <span
-            className="transition-colors duration-300 group-hover:text-[color:var(--lime)]"
-            style={{ color: "rgba(10,10,10,0.25)", fontSize: "24px", lineHeight: 1 }}
+            className="transition-opacity duration-300 opacity-85 group-hover:opacity-100"
+            style={{ fontSize: "24px", lineHeight: 1 }}
           >
             {icon}
           </span>

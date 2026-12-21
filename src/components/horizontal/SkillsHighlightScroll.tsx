@@ -104,13 +104,13 @@ export function SkillsHighlightScroll() {
                         >
                           {it.cat}
                         </span>
-                        {/* Icône skill */}
+                        {/* Icône skill — vraies couleurs de marque */}
                         {(() => {
                           const icon = getSkillIcon(it.label);
                           return icon ? (
                             <span
-                              className="transition-colors duration-300 group-hover:text-[color:var(--paper)]"
-                              style={{ color: "rgba(10,10,10,0.2)", fontSize: "22px", lineHeight: 1 }}
+                              className="transition-opacity duration-300 opacity-90 group-hover:opacity-100"
+                              style={{ fontSize: "22px", lineHeight: 1 }}
                             >
                               {icon}
                             </span>
