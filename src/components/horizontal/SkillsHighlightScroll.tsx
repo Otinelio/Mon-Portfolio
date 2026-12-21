@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 import { useHorizontalScrollRig } from "./useHorizontalScrollRig";
 import { skillCategories } from "@/config/skills";
+import { getSkillIcon } from "@/config/skillIcons";
 import { useRef } from "react";
 import { useDeclareSectionTheme } from "@/hooks/useSectionTheme";
 
@@ -96,12 +97,26 @@ export function SkillsHighlightScroll() {
                       key={it.index}
                       className={`group flex h-40 shrink-0 flex-col justify-between border border-ink/15 p-5 transition-all duration-300 hover:border-[color:var(--ember)] hover:bg-[color:var(--ember)] hover:-translate-y-1 hover:shadow-xl ${rig.isPinned ? 'w-56' : 'w-full'}`}
                     >
-                      <span
-                        className="text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 group-hover:text-[color:var(--paper)] group-hover:opacity-90"
-                        style={{ color: "var(--ember)", fontFamily: "var(--font-mono)", fontWeight: 600 }}
-                      >
-                        {it.cat}
-                      </span>
+                      <div className="flex items-start justify-between">
+                        <span
+                          className="text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 group-hover:text-[color:var(--paper)] group-hover:opacity-90"
+                          style={{ color: "var(--ember)", fontFamily: "var(--font-mono)", fontWeight: 600 }}
+                        >
+                          {it.cat}
+                        </span>
+                        {/* Icône skill */}
+                        {(() => {
+                          const icon = getSkillIcon(it.label);
+                          return icon ? (
+                            <span
+                              className="transition-colors duration-300 group-hover:text-[color:var(--paper)]"
+                              style={{ color: "rgba(10,10,10,0.2)", fontSize: "22px", lineHeight: 1 }}
+                            >
+                              {icon}
+                            </span>
+                          ) : null;
+                        })()}
+                      </div>
                       <p
                         className="text-2xl transition-colors duration-300 group-hover:text-[color:var(--paper)]"
                         style={{ color: "var(--ink)", fontFamily: "var(--font-display)", fontWeight: 900, letterSpacing: "-0.02em" }}

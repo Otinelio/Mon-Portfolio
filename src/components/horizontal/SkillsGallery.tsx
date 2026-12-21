@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { useHorizontalScrollRig } from "./useHorizontalScrollRig";
 import { skillCategories } from "@/config/skills";
+import { getSkillIcon } from "@/config/skillIcons";
 import { useDeclareSectionTheme } from "@/hooks/useSectionTheme";
 import { SectionReveal, SplitReveal } from "@/components/SectionReveal";
 
@@ -83,6 +84,7 @@ export function SkillsGallery() {
 }
 
 function SkillCapsule({ label, category, index, isPinned = true }: { label: string; category: string; index: number; isPinned?: boolean }) {
+  const icon = getSkillIcon(label);
   return (
     <div
       className={`group flex h-40 shrink-0 flex-col justify-between border border-ink/15 p-5 transition-colors hover:border-[color:var(--lime)] ${isPinned ? 'w-56' : 'w-full'}`}
@@ -92,9 +94,15 @@ function SkillCapsule({ label, category, index, isPinned = true }: { label: stri
         <span className="text-xs uppercase tracking-[0.2em]" style={{ color: "var(--ember)", fontFamily: "var(--font-mono)" }}>
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--ink)", opacity: 0.5, fontFamily: "var(--font-mono)" }}>
-          {category}
-        </span>
+        {/* Icône en haut à droite — 24×24, couleur ink à 25%, lime au hover */}
+        {icon && (
+          <span
+            className="transition-colors duration-300 group-hover:text-[color:var(--lime)]"
+            style={{ color: "rgba(10,10,10,0.25)", fontSize: "24px", lineHeight: 1 }}
+          >
+            {icon}
+          </span>
+        )}
       </div>
       <p className="display-section" style={{ color: "var(--ink)", fontSize: "clamp(1.2rem, 1.8vw, 1.6rem)" }}>
         {label}
